@@ -45,51 +45,69 @@ function populateDisplay(params) {
 }
 
 function numberPress(num) {
+
+    // Checks if number already includes a decimal
+    function includesDecimal(number) {
+        return num == "." && number.includes(".");
+    }
+
+    // Checks if number is at max length
+    function isOverflow(number) {
+        return number.length >= 9;
+    }
+
     // If this is the first number
     if (!operand) {
-        // prevents multiple decimals
-        if (num == "." && firstNum.includes(".")) return;
-        firstNum.length < 9 ? firstNum += num : null;
+        // If decimal already included, return
+        if (includesDecimal(firstNum)) return;
+        // If first number is less than 9 digits, append number
+        isOverflow(firstNum) ? null : firstNum += num;
         populateDisplay(firstNum)
     }
 
-    // if there is a first number and operand chosen
-    if (operand && firstNum) {
-        // prevents multiple decimals
-        if (num == "." && secondNum.includes(".")) return;
-        secondNum.length < 9 ? secondNum += num : null;
+    // if there is a first number and operand is set
+    if (operand != "eq" && operand && firstNum) {
+        // If decimal already included, return
+        if (includesDecimal(secondNum)) return;
+        // If second number is less than 9 digits, append number
+        isOverflow(secondNum) ? null : secondNum += num;
         populateDisplay(secondNum)
     }
 }
 
-// Selctor and handler for all numbers
+// Selector and handler for all numbers
 document.querySelectorAll(".number").forEach(btn => {
     btn.addEventListener("click", (e) => {
         numberPress(e.target.innerText)
     })
 })
 
-// Selctor and handler for clearing/resetting
+// Selector and handler for clearing/resetting
 document.querySelector("#clear").addEventListener("click", () => {
     clearAll();
     populateDisplay("")
 });
 
-// Selctor and handler for performing the calculation
+// Selector and handler for performing the calculation
 document.querySelector("#calculate").addEventListener("click", () => {
     if (!firstNum || !operand || !secondNum) return;
 
     const total = operate(operand ,Number(firstNum), Number(secondNum));
     clearAll()
-    firstNum = total;
+    // Set operand to a flag value to indicate calculation done
+    operand = "eq"
+    firstNum = total.toString();
     populateDisplay(total)
 })
 
-// Selctor and handler for operations
+// Selector and handler for operations
 document.querySelectorAll(".operator").forEach(btn => {
     btn.addEventListener("click", (e) => {
         if (!firstNum) return;
         operand = e.target.getAttribute("data-symbol");
+        console.log("FirstNum", firstNum)
+        console.log("Operand", operand)
+        console.log("SecondNum", secondNum)
     })
 })
 

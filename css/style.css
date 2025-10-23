@@ -14,7 +14,7 @@ body {
 .container {
     display: grid;
     grid-template-columns: repeat(4, auto);
-    grid-template-rows: repeat(6, 1fr);
+    grid-template-rows: repeat(7, 1fr);
     width: fit-content;
     margin: auto;
     row-gap: 1px;
@@ -43,10 +43,20 @@ body {
     grid-row-end: 3;
     margin-bottom: 5px;
     display: flex;
+    flex-direction: column;
     justify-content: end;
     align-items: end;
     font-size: 3rem;
     padding: 5px;
+}
+
+#result {
+    flex-grow: 1;
+}
+
+#equation {
+    flex-grow: 1;
+    font-size: 1.5rem;
 }
 
 #body-text {

@@ -10,7 +10,8 @@
 <body>
     <div class="container">
         <div id="screen">
-            
+            <div  id="equation"></div>
+            <div id="result"></div>
         </div>
         <!-- TOP ROW -->
         <div class="button" id="clear">CA</div>
@@ -36,12 +37,14 @@
         <div class="button zero number">0</div>
         <div class="button number darker">.</div>
         <div class="button darker" id="calculate">=</div>
+        <div class="button" id="undo">Undo</div>
         <div id="body-text">
             <p>Odin - Calculator by layne74</p>
             <div id="line"></div>
         </div>
     </div>
     
+    <script src="./js/history.js"></script>
     <script src="./js/script.js"></script>
 </body>
 </html>

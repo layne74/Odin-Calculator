@@ -1,6 +1,9 @@
+
+
 let firstNum = "";
 let operand = null;
 let secondNum = "";
+let calculationString = "";
 
 function add(a, b) {
     return a + b;
@@ -20,9 +23,12 @@ function divide(a, b) {
 }
 
 function clearAll() {
+    clearHistory();
+    
     firstNum = "";
     operand = null;
     secondNum = "";
+    calculationString = "";
 }
 
 function operate(operator, a, b) {
@@ -41,7 +47,8 @@ function operate(operator, a, b) {
 }
 
 function populateDisplay(params) {
-    document.querySelector("#screen").innerText = params;
+    params ? document.querySelector("#result").innerText = params : document.querySelector("#result").innerText = "0";
+    document.querySelector("#equation").innerText = calculationString;
 }
 
 function numberPress(num) {
@@ -85,7 +92,7 @@ document.querySelectorAll(".number").forEach(btn => {
 // Selector and handler for clearing/resetting
 document.querySelector("#clear").addEventListener("click", () => {
     clearAll();
-    populateDisplay("")
+    populateDisplay()
 });
 
 // Selector and handler for performing the calculation
@@ -93,7 +100,8 @@ document.querySelector("#calculate").addEventListener("click", () => {
     if (!firstNum || !operand || !secondNum) return;
 
     const total = operate(operand ,Number(firstNum), Number(secondNum));
-    clearAll()
+    // clearAll()
+    secondNum = "";
     // Set operand to a flag value to indicate calculation done
     operand = "eq"
     firstNum = total.toString();
@@ -105,10 +113,31 @@ document.querySelectorAll(".operator").forEach(btn => {
     btn.addEventListener("click", (e) => {
         if (!firstNum) return;
         operand = e.target.getAttribute("data-symbol");
-        console.log("FirstNum", firstNum)
-        console.log("Operand", operand)
-        console.log("SecondNum", secondNum)
     })
+})
+
+// Selector and handler for all numbers
+document.querySelectorAll(".button").forEach(btn => {
+    if (btn.id == "undo" || btn.id == "clear" || btn.id == "calculate") return;
+
+    btn.addEventListener("click", (e) => {
+        calculationString += e.target.innerText;
+        console.log(calculationString);
+        populateDisplay()
+        addHistoryItem(firstNum, operand, secondNum, calculationString);
+        // console.log(JSON.stringify(historyQueue));
+    })
+})
+
+document.querySelector("#undo").addEventListener("click", () => {
+    const lastItem = popHistoryItem();
+    if (!lastItem) return;
+    firstNum = lastItem.firstNum;
+    operand = lastItem.operand;
+    secondNum = lastItem.secondNum;
+    calculationString = lastItem.calculationString;
+    populateDisplay(lastItem.result);
+    console.log(JSON.stringify(historyQueue));
 })
 
 // TODO:
